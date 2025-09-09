@@ -33,31 +33,13 @@ const AssignmentGroup = {
   ]
 };
 
-const newAssignment = {
-  id: 4,
-  name: 'Review Course Material',
-  due_at: '2023-03-15',
-  'points possible': 25
-};
-AssignmentGroup.assignments.push(newAssignment);
-
-console.log(AssignmentGroup.assignments);
-
- const assignmentToUpdate = AssignmentGroup.assignments.find(
-  assignment => assignment.id === 1
- );
+const assignmentToUpdate = AssignmentGroup.assignments.find(
+  assignment => assignment.id === -1);
+  for(let i = 0; i <= AssignmentGroup.length; i++)
  if (assignmentToUpdate) {
-  assignmentToUpdate['points possible'] = 60;
+  
 }
-
  console.log(AssignmentGroup.assignments[0]);
-
-
- let totalPoints = 0;
- AssignmentGroup.assignments.forEach(assignment => {
-   totalPoints += assignment['points possible'];
-});
-console.log(`This assignment group is worth a total of ${totalPoints} possible points.`);
 
 
 // The provided learner submission data.
@@ -104,6 +86,7 @@ const LearnerSubmissions = [
   }
 ];
 
+
 function getLearnerData(course, ag, submissions) {
         const result = [];
         let arrOfIds = [];
@@ -111,7 +94,6 @@ function getLearnerData(course, ag, submissions) {
         for(let i = 0; i < submissions.length; i++) {
           const submission = submissions[i];
             let report = {};
-            let avg = {};
             report.id = submissions[i]['learner_id'];
             report.avg = submissions[i]['score'];
             report.assignment_id = submissions[i]['assigment_id'];
@@ -128,6 +110,8 @@ function getLearnerData(course, ag, submissions) {
          
           console.log(result);
 }
+ const report = getLearnerData(CourseInfo, AssignmentGroup, LearnerSubmissions);
+
 
         
 
@@ -150,8 +134,6 @@ function getLearnerData(course, ag, submissions) {
 
 //   return result;
 // }
-
- const report = getLearnerData(CourseInfo, AssignmentGroup, LearnerSubmissions);
 
 //console.log(result);
 
